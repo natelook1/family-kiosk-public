@@ -1,0 +1,29 @@
+{
+  "name": "family-kiosk-api",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1190.0",
+    "@aws-sdk/s3-request-presigner": "^3.1190.0",
+    "@hono/node-server": "^2.1.12",
+    "better-sqlite3": "^12.11.1",
+    "hono": "^4.13.27",
+    "livekit-server-sdk": "^2.20.2",
+    "nodemailer": "^10.6.7",
+    "sharp": "^0.35.6",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.10",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/sharp": "^0.32.0",
+    "@types/web-push": "^3.6.4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.4.0"
+  }
+}
