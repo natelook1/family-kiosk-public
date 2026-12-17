@@ -17,6 +17,25 @@ The system is composed of six components:
 
 ---
 
+## Screenshots
+
+All screenshots use made-up demo data (fictional patients, generated photos and avatars), not real users.
+
+<p>
+  <img src="docs/screenshots/kiosk-home.webp" alt="Kiosk tablet: photo slideshow with clock and one-tap video call buttons" width="300">
+  <img src="docs/screenshots/family-pwa.webp" alt="Family app: patient status and recent calls" width="200">
+</p>
+
+| Admin: patients | Admin: contacts |
+|---|---|
+| ![Admin patient list](docs/screenshots/admin-patients.webp) | ![Admin contacts for one patient](docs/screenshots/admin-contacts.webp) |
+| **Admin: photo frame** | **Admin: tablet status** |
+| ![Admin photo management](docs/screenshots/admin-photos.webp) | ![Admin tablet status](docs/screenshots/admin-status.webp) |
+| **Admin: updates and family devices** | |
+| ![Admin APK releases and family devices](docs/screenshots/admin-updates.webp) | |
+
+---
+
 ## Infrastructure & Deployment
 
 | Layer | Technology |

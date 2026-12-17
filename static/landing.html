@@ -501,6 +501,7 @@
       font-size: 0.8rem;
       line-height: 1.7;
       overflow-x: auto;
+      white-space: pre;
     }
 
     .code-comment { color: #555572; }
@@ -580,6 +581,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="#features">Features</a></li>
+    <li><a href="#screens">Screens</a></li>
     <li><a href="#architecture">Architecture</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="https://github.com/natelook1/family-kiosk-public" class="nav-cta">GitHub →</a></li>
@@ -595,7 +597,7 @@
 
   <div class="badge">
     <span class="badge-dot"></span>
-    Self-hosted · HA-deployed · Zero-touch
+    In daily use · Zero-touch updates · No open ports
   </div>
 
   <h1>
@@ -604,7 +606,7 @@
   </h1>
 
   <p class="hero-sub">
-    A purpose-built two-sided communication system — a locked-down Android kiosk for seniors, paired with a native app and PWA for family. One tap to connect. No tech skills required.
+    A two-sided video calling system: a locked-down Android tablet for a senior with memory loss, and an app for the family. One tap to call, one tap to answer, nothing to get lost in.
   </p>
 
   <div class="btn-group">
@@ -631,7 +633,7 @@
         <span class="arch-arrow">→</span>
         <span class="arch-node green">R2 · FCM · Web Push</span>
         <span class="arch-arrow">→</span>
-        <span class="arch-node">Cloudflare Tunnel · Traefik · Docker Swarm</span>
+        <span class="arch-node">Cloudflare Tunnel · Docker on a small cloud VM</span>
       </span>
     </div>
   </div>
@@ -642,20 +644,20 @@
   <div class="container">
     <div class="highlights">
       <div class="highlight-item">
-        <div class="highlight-num">4</div>
-        <div class="highlight-label">Deployable components<br/>(2 APKs + 2 web apps)</div>
+        <div class="highlight-num">6</div>
+        <div class="highlight-label">Components<br/>(2 APKs, 3 web apps, API)</div>
       </div>
       <div class="highlight-item">
-        <div class="highlight-num">214</div>
-        <div class="highlight-label">Automated E2E tests<br/>passing in CI</div>
+        <div class="highlight-num">~230</div>
+        <div class="highlight-label">End-to-end API checks<br/>run before each deploy</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-num">OTA</div>
         <div class="highlight-label">Zero-touch APK updates<br/>over Cloudflare R2</div>
       </div>
       <div class="highlight-item">
-        <div class="highlight-num">HA</div>
-        <div class="highlight-label">3-node Proxmox cluster<br/>with instant failover</div>
+        <div class="highlight-num">SSO</div>
+        <div class="highlight-label">Admin sign-in through<br/>Authentik with MFA</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-num">0</div>
@@ -681,7 +683,9 @@
           <li>Hardened Lock Task Mode via Device Policy Manager — user cannot exit</li>
           <li>Auto wake-on-call — screen turns on and bypasses keyguard for incoming calls</li>
           <li>One-tap answer — no unlocking, no navigation</li>
-          <li>Remote admin control — volume, brightness, orientation, font scale</li>
+          <li>Remote admin control — volume, brightness, orientation, font scale, Wi-Fi, update check</li>
+          <li>Incoming calls by long-poll — rings as soon as a call is placed</li>
+          <li>Missed calls shown on screen with one-tap call back</li>
           <li>Bluetooth SCO routing — compatible with hearing aids and specialized headsets</li>
           <li>OTA auto-update — pulls validated APK releases silently, no user action</li>
           <li>Daily scheduled restart + last-gasp crash reporting to backend</li>
@@ -702,12 +706,32 @@
           <li>One-tap outbound video call with ringback tone</li>
           <li>Call declined feedback — instant notification when kiosk declines</li>
           <li>Callback requests — "Thinking of you" prompts on the kiosk</li>
-          <li>Recent call history — last 3 calls with answered/declined/missed status</li>
+          <li>Recent calls with direction, duration and answered/declined/missed status</li>
+          <li>See when the patient is already on a call, and with whom</li>
           <li>PiP mode and intelligent audio routing (speaker / earpiece / BT SCO)</li>
           <li>Push notifications — Web Push (PWA) and FCM (Android APK)</li>
           <li>OTA self-update through same pipeline as kiosk APK</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Screens ── -->
+<section id="screens">
+  <div class="container">
+    <div class="section-label">Screens</div>
+    <h2>What it looks like</h2>
+    <p class="section-sub">Shown with made-up demo data: fictional patients, generated photos.</p>
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap; align-items:flex-start; justify-content:center; margin-top:2rem;">
+      <img src="screenshots/kiosk-home.webp" alt="Kiosk tablet: photo slideshow with clock and one-tap video call buttons" style="width:320px; max-width:100%; border-radius:16px; border:1px solid var(--border);" loading="lazy">
+      <img src="screenshots/family-pwa.webp" alt="Family app: patient status and recent calls" style="width:220px; max-width:100%; border-radius:16px; border:1px solid var(--border);" loading="lazy">
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem; margin-top:1.5rem;">
+      <img src="screenshots/admin-contacts.webp" alt="Admin: contacts for one patient" style="width:100%; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+      <img src="screenshots/admin-photos.webp" alt="Admin: photo frame management" style="width:100%; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+      <img src="screenshots/admin-status.webp" alt="Admin: tablet status" style="width:100%; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+      <img src="screenshots/admin-updates.webp" alt="Admin: APK releases and family devices" style="width:100%; border-radius:12px; border:1px solid var(--border);" loading="lazy">
     </div>
   </div>
 </section>
@@ -730,7 +754,7 @@
       <div class="card">
         <div class="card-icon">🛡️</div>
         <h3>Encrypted Credential Storage</h3>
-        <p>Family APK stores all credentials (device token, API key) in EncryptedSharedPreferences via SecurityUtils. No plaintext secrets on-device. VAPID keys are server-side only.</p>
+        <p>The family app keeps its device token in EncryptedSharedPreferences. No shared key ships in any app or web bundle: tablets enroll with a one-time code and get their own token.</p>
       </div>
       <div class="card">
         <div class="card-icon">📡</div>
@@ -750,17 +774,17 @@
       <div class="card">
         <div class="card-icon">🔁</div>
         <h3>OTA Deployment Pipeline</h3>
-        <p>Both APKs self-update via a lifecycle manager that polls the backend, downloads from R2 (5-min OkHttp timeout), and installs silently through Device Policy Manager — no Play Store required.</p>
+        <p>Both APKs self-update from R2 without the Play Store. Releases are refused if the package id or SHA-256 doesn't match, and the family app reports each update step so the admin can see who still has to tap Install.</p>
       </div>
       <div class="card">
         <div class="card-icon">🛡️</div>
-        <h3>Timing-Safe Auth</h3>
-        <p>Device tokens verified using constant-time cryptographic comparison to prevent timing side-channel attacks. Admin routes require API key; tablet routes use x-device-id scoping.</p>
+        <h3>Separate Auth Scopes</h3>
+        <p>Per-tablet tokens limited to their own patient, per-phone device tokens checked in constant time, and Authentik-signed tokens for admins, with site and per-patient admin roles.</p>
       </div>
       <div class="card">
         <div class="card-icon">🧪</div>
-        <h3>214-Test E2E Pipeline</h3>
-        <p>Full lifecycle coverage — patient and contact creation, photo ordering, call flow, auth enforcement (401 on bad key), and CORS verification. Test data is deterministically isolated from production.</p>
+        <h3>Monitoring and Alerts</h3>
+        <p>Prometheus metrics for API latency, calls, pushes and tablet health; logs shipped to Loki; offline and low-battery alerts to Discord or email; nightly encrypted database backups.</p>
       </div>
     </div>
   </div>
@@ -772,38 +796,38 @@
     <div class="split">
       <div>
         <div class="section-label">Infrastructure</div>
-        <h2>Built for reliability,<br/>not just demos</h2>
+        <h2>Small, simple,<br/>and watched</h2>
         <p class="section-sub">
-          Zero-downtime deployments on a self-hosted private cloud. No open inbound firewall ports — all traffic flows through a Cloudflare Zero Trust Tunnel.
+          One API container and one SQLite file on a small cloud VM. Nothing listens on a public port: all traffic arrives through a Cloudflare Tunnel.
         </p>
 
         <div class="infra-list">
           <div class="infra-item">
-            <div class="infra-icon">🏗️</div>
+            <div class="infra-icon">☁️</div>
             <div>
-              <h4>3-Node Proxmox HA Cluster</h4>
-              <p>Hypervisor fabric across three PVE nodes — instant VM failover, split-brain mitigation, and live migration without downtime.</p>
-            </div>
-          </div>
-          <div class="infra-item">
-            <div class="infra-icon">🐳</div>
-            <div>
-              <h4>Docker Swarm · Multi-replica Stack</h4>
-              <p>Backend API runs as a replicated Swarm service. Deploy triggers a rolling update — new container starts before old one stops.</p>
+              <h4>Cloud VM + Docker Compose</h4>
+              <p>The API runs as one container on a small Linode VM. The firewall drops everything except SSH from a single address.</p>
             </div>
           </div>
           <div class="infra-item">
             <div class="infra-icon">🔀</div>
             <div>
-              <h4>Traefik v3 + Cloudflare Tunnel</h4>
-              <p>Traefik handles internal routing and TLS termination. Cloudflare Tunnel forwards public traffic — no exposed ports on the host network.</p>
+              <h4>Cloudflare Tunnel</h4>
+              <p>The only way in. The API and its metrics endpoint bind to localhost; cloudflared forwards public traffic to them.</p>
             </div>
           </div>
           <div class="infra-item">
-            <div class="infra-icon">☁️</div>
+            <div class="infra-icon">💾</div>
             <div>
-              <h4>Cloudflare R2 Asset Distribution</h4>
-              <p>APK binaries and slideshow photos staged in R2. Kiosk tablets cache photos locally via transparent WebView request interception — offline-first.</p>
+              <h4>Encrypted Backups</h4>
+              <p>A nightly SQLite backup, encrypted with age, goes to a private R2 bucket; a weekly copy is pulled to home storage.</p>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">📦</div>
+            <div>
+              <h4>Cloudflare R2 + Pages</h4>
+              <p>Photos and APKs live in R2; the kiosk, family and admin web apps deploy to Cloudflare Pages on every push.</p>
             </div>
           </div>
         </div>
@@ -811,27 +835,21 @@
 
       <div>
         <div class="code-block">
-<span class="code-comment"># docker-swarm-stack.yml (simplified)</span>
+<span class="code-comment"># compose.yml (simplified)</span>
 
 <span class="code-key">services</span>:
   <span class="code-key">family-api</span>:
-    <span class="code-key">image</span>: <span class="code-str">registry/family-kiosk-api:latest</span>
-    <span class="code-key">deploy</span>:
-      <span class="code-key">replicas</span>: <span class="code-val">2</span>
-      <span class="code-key">update_config</span>:
-        <span class="code-key">order</span>: <span class="code-str">start-first</span>
-    <span class="code-key">secrets</span>:
-      - <span class="code-str">family_api_key</span>
-      - <span class="code-str">livekit_api_key</span>
-      - <span class="code-str">r2_access_key_id</span>
-      - <span class="code-str">vapid_private_key</span>
-    <span class="code-key">labels</span>:
-      - <span class="code-str">"traefik.enable=true"</span>
-      - <span class="code-str">"traefik.http.routers.family-api.rule=</span>
-          <span class="code-str">Host(`family.YOUR_DOMAIN`)"</span>
+    <span class="code-key">image</span>: <span class="code-str">family-kiosk-api:latest</span>
+    <span class="code-key">restart</span>: <span class="code-str">unless-stopped</span>
+    <span class="code-key">mem_limit</span>: <span class="code-val">700m</span>
+    <span class="code-key">ports</span>:
+      - <span class="code-str">"127.0.0.1:3000:3000"</span>  <span class="code-comment"># API</span>
+      - <span class="code-str">"127.0.0.1:9464:9464"</span>  <span class="code-comment"># metrics</span>
+    <span class="code-key">volumes</span>:
+      - <span class="code-str">./data:/data</span>
+      - <span class="code-str">/etc/family-kiosk/secrets/...:/run/secrets/...:ro</span>
 
-<span class="code-comment"># Secrets injected at runtime via Docker secrets
-# (not in env vars, not in image layers)</span>
+<span class="code-comment"># Secrets are files, never in the image or the env</span>
         </div>
       </div>
     </div>
@@ -855,35 +873,36 @@
 <span class="code-key">contacts</span>    <span class="code-comment">— family members per patient</span>
 <span class="code-key">device_storage</span> <span class="code-comment">— tablet heartbeat & health</span>
 <span class="code-key">active_rooms</span>   <span class="code-comment">— live LiveKit sessions</span>
+<span class="code-key">incoming_calls</span> <span class="code-comment">— answered / declined / missed</span>
+<span class="code-key">kiosk_tokens</span>   <span class="code-comment">— per-tablet tokens (hashed)</span>
 
 <span class="code-comment"># Device registration uses</span>
 <span class="code-comment"># INSERT ... ON CONFLICT DO UPDATE</span>
 <span class="code-comment"># — idempotent, no duplicates</span>
 
-<span class="code-comment"># Secrets: never in DB or env vars
-# Injected via Docker secrets → /run/secrets/
-# Backed up in Vaultwarden</span>
+<span class="code-comment"># Secrets: never in the DB or the image
+# Mounted as files → /run/secrets/</span>
         </div>
       </div>
       <div>
         <div class="section-label">API design</div>
         <h2>Three auth scopes,<br/>clearly separated</h2>
         <p class="section-sub">
-          Admin routes, tablet routes, and family device routes each have distinct auth mechanisms and access patterns.
+          Admins, tablets and family phones each have their own credentials and can only reach their own routes.
         </p>
         <div class="infra-list">
           <div class="infra-item">
             <div class="infra-icon">🔑</div>
             <div>
-              <h4>Admin / Webhook routes</h4>
-              <p>Protected by shared <code>x-api-key</code> header. Manages patients, contacts, photos, APK releases.</p>
+              <h4>Admin routes</h4>
+              <p>Authentik sign-in (OIDC with PKCE, MFA). Site admins see everything; patient admins only their own patient. Scripts use a server-side key.</p>
             </div>
           </div>
           <div class="infra-item">
             <div class="infra-icon">📱</div>
             <div>
               <h4>Tablet (kiosk) routes</h4>
-              <p>Auth via <code>x-device-id</code>. Tablet registers itself on first boot, heartbeats every minute, receives call signals.</p>
+              <p>Each tablet enrolls once with a one-time code and gets its own token, scoped to its patient. Syncs, reports health and long-polls for calls.</p>
             </div>
           </div>
           <div class="infra-item">
@@ -959,36 +978,36 @@
       <div class="stack-item">
         <div class="stack-icon" style="background: rgba(71,191,255,0.12);">🐳</div>
         <div>
-          <h4>Docker Swarm</h4>
-          <p>Multi-replica HA deployment</p>
+          <h4>Docker Compose</h4>
+          <p>One container on a cloud VM</p>
         </div>
       </div>
       <div class="stack-item">
         <div class="stack-icon" style="background: rgba(134,59,255,0.12);">🔀</div>
         <div>
-          <h4>Traefik v3</h4>
-          <p>Reverse proxy + TLS</p>
+          <h4>Authentik</h4>
+          <p>Admin SSO with MFA</p>
         </div>
       </div>
       <div class="stack-item">
         <div class="stack-icon" style="background: rgba(255,200,50,0.12);">🖥️</div>
         <div>
-          <h4>Proxmox VE</h4>
-          <p>3-node HA hypervisor cluster</p>
+          <h4>Prometheus + Loki</h4>
+          <p>Metrics, alerts and logs</p>
         </div>
       </div>
       <div class="stack-item">
         <div class="stack-icon" style="background: rgba(52,211,153,0.12);">🔐</div>
         <div>
-          <h4>Vaultwarden</h4>
-          <p>Self-hosted secrets backup</p>
+          <h4>age + R2</h4>
+          <p>Encrypted nightly backups</p>
         </div>
       </div>
       <div class="stack-item">
         <div class="stack-icon" style="background: rgba(134,59,255,0.12);">🧪</div>
         <div>
           <h4>PowerShell E2E</h4>
-          <p>214 tests, full lifecycle coverage</p>
+          <p>~230 checks, full lifecycle</p>
         </div>
       </div>
     </div>
@@ -1001,19 +1020,19 @@
     <div class="section-label">Getting started</div>
     <h2>Self-host in three steps</h2>
     <p class="section-sub">
-      The backend deploys as a Docker stack. The kiosk APK provisions itself as Device Owner. Family members pair with a QR code.
+      The backend runs as one Docker container. The kiosk APK provisions itself as Device Owner. Family members pair with a QR code.
     </p>
 
     <div class="cards">
       <div class="card" style="border-color: rgba(134,59,255,0.25);">
         <div class="card-icon" style="background: var(--accent-faint);">1</div>
         <h3>Deploy the backend</h3>
-        <p>Configure <code>stack/family-kiosk.yml</code> with your domain and Docker secrets. Run <code>deploy-backend.ps1</code> to build and push to your Swarm cluster.</p>
+        <p>Put your secrets in files, set your domain in <code>stack/cloud/compose.yml</code>, then <code>docker compose up -d</code> behind a Cloudflare Tunnel.</p>
       </div>
       <div class="card" style="border-color: rgba(71,191,255,0.2);">
         <div class="card-icon" style="background: rgba(71,191,255,0.1);">2</div>
         <h3>Provision the kiosk tablet</h3>
-        <p>Factory reset an Android tablet, tap the welcome screen 6× to enter QR provisioning mode, scan the generated code. The APK installs and sets itself as Device Owner automatically.</p>
+        <p>Factory reset an Android tablet, tap the welcome screen 6× to enter QR provisioning mode, scan the generated code. The APK installs, sets itself as Device Owner, and enrolls with a one-time code from the admin panel.</p>
       </div>
       <div class="card" style="border-color: rgba(52,211,153,0.2);">
         <div class="card-icon" style="background: rgba(52,211,153,0.1);">3</div>
