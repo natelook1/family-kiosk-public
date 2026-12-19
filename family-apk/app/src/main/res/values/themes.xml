@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FamilyApp" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@style/FamilyApp.ScreenFade</item>
+    </style>
+
+    <!-- Short fade between screens instead of the phone's default slide -->
+    <style name="FamilyApp.ScreenFade" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/fk_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/fk_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fk_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/fk_fade_out</item>
+    </style>
+</resources>

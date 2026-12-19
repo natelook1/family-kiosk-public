@@ -1,0 +1,80 @@
+# family-kiosk API on the cloud VM (family-vps-01, Linode Nanode, Toronto).
+# Plan: infra-notes/notes/family-kiosk-cloud-move-plan.md
+#
+# Lives in /opt/family-kiosk on the VM. Secrets are files in /etc/family-kiosk/secrets (0600),
+# mounted at /run/secrets/<name> exactly as the swarm secrets were, so the code is unchanged.
+# Nothing listens on a public interface: cloudflared on the host reaches 127.0.0.1:3000 (API)
+# and 127.0.0.1:9464 (metrics, bearer token required).
+#
+# Test phase: OUTBOUND_DISABLED=1 in .env (copy of the real DB, so no pushes or alerts).
+# Remove it only at cutover.
+
+services:
+  family-api:
+    image: family-kiosk-api:latest
+    container_name: family-api
+    restart: unless-stopped
+    mem_limit: 700m
+    environment:
+      - PORT=3000
+      - METRICS_PORT=9464
+      - DB_PATH=/data/family-kiosk.db
+      - R2_ACCOUNT_ID=YOUR_R2_ACCOUNT_ID
+      - R2_BUCKET_NAME=family-kiosk-photos
+      - R2_PUBLIC_URL=https://photos.example.com
+      - LIVEKIT_WS_URL=wss://YOUR_LIVEKIT_URL
+      - FAMILY_APP_URL=https://family-call.example.com
+      # Brevo only accepts the IPs listed under Authorized IPs: add this VM's IP before cutover.
+      - SMTP_HOST=smtp-relay.brevo.com
+      - SMTP_PORT=587
+      - SMTP_USER=YOUR_SMTP_USER
+      - SMTP_PASS_FILE=/run/secrets/brevo_smtp_key
+      - SMTP_FROM=Family Kiosk <alerts@example.com>
+      - OUTBOUND_DISABLED=${OUTBOUND_DISABLED:-0}
+      - OIDC_ISSUER=${OIDC_ISSUER:-}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:9464:9464"
+    volumes:
+      - /opt/family-kiosk/data:/data
+      - /etc/family-kiosk/secrets/family_admin_key:/run/secrets/family_admin_key:ro
+      - /etc/family-kiosk/secrets/family_kiosk_key:/run/secrets/family_kiosk_key:ro
+      - /etc/family-kiosk/secrets/r2_access_key_id:/run/secrets/r2_access_key_id:ro
+      - /etc/family-kiosk/secrets/r2_secret_access_key:/run/secrets/r2_secret_access_key:ro
+      - /etc/family-kiosk/secrets/livekit_api_key:/run/secrets/livekit_api_key:ro
+      - /etc/family-kiosk/secrets/livekit_api_secret:/run/secrets/livekit_api_secret:ro
+      - /etc/family-kiosk/secrets/fcm_service_account:/run/secrets/fcm_service_account:ro
+      - /etc/family-kiosk/secrets/vapid_public_key:/run/secrets/vapid_public_key:ro
+      - /etc/family-kiosk/secrets/vapid_private_key:/run/secrets/vapid_private_key:ro
+      - /etc/family-kiosk/secrets/brevo_smtp_key:/run/secrets/brevo_smtp_key:ro
+      - /etc/family-kiosk/secrets/family_metrics_token:/run/secrets/family_metrics_token:ro
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  # Logs to the main Loki at home (alloy/config.alloy). .alloy.env holds the CF Access
+  # service token (~/.secrets/family-vps-cf-access.env), mode 600.
+  # The Docker socket is read-only but still powerful; Alloy gets no network listener
+  # outside the container and no capabilities.
+  alloy:
+    image: grafana/alloy:v1.22.1
+    container_name: alloy
+    user: "473:473"                  # image's alloy user; owns alloy-data (cap_drop ALL removes root's DAC override)
+    group_add: ["988"]                 # host docker group, to read the socket
+    restart: unless-stopped
+    command: [run, --storage.path=/var/lib/alloy/data, /etc/alloy/config.alloy]
+    env_file: .alloy.env
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  alloy-data:

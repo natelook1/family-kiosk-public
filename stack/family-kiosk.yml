@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+
+  family-api:
+    # Build on swarm-mgr-01 before deploying:
+    #   docker build -t family-kiosk-api:latest ./backend/api/
+    image: family-kiosk-api:latest
+    networks:
+      - proxy_stable
+    environment:
+      - PORT=3000
+      - DB_PATH=/data/family-kiosk.db
+      - R2_ACCOUNT_ID=YOUR_R2_ACCOUNT_ID
+      - R2_BUCKET_NAME=family-kiosk-photos
+      - R2_PUBLIC_URL=https://photos.example.com
+      - LIVEKIT_WS_URL=wss://YOUR_LIVEKIT_URL
+      - FAMILY_APP_URL=https://family-call.example.com
+      # Alert email via Brevo (example.com is verified there; Authorized IPs = YOUR_HOME_IP)
+      - SMTP_HOST=smtp-relay.brevo.com
+      - SMTP_PORT=587
+      - SMTP_USER=YOUR_SMTP_USER
+      - SMTP_PASS_FILE=/run/secrets/brevo_smtp_key
+      - SMTP_FROM=Family Kiosk <alerts@example.com>
+    secrets:
+      - source: family_admin_key_v2
+        target: family_admin_key
+      - source: family_kiosk_key_v2
+        target: family_kiosk_key
+      - r2_access_key_id
+      - r2_secret_access_key
+      - livekit_api_key
+      - livekit_api_secret
+      - fcm_service_account
+      - vapid_public_key
+      - vapid_private_key
+      - brevo_smtp_key
+    volumes:
+      - family_db_data:/data
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == swarm-mgr-01
+      labels:
+        - "traefik.enable=true"
+        - "traefik.swarm.network=proxy_stable"
+        - "traefik.http.routers.family-api.rule=Host(`family.example.com`)"
+        - "traefik.http.routers.family-api.entrypoints=websecure"
+        - "traefik.http.routers.family-api.tls=true"
+        - "traefik.http.services.family-api-svc.loadbalancer.server.port=3000"
+
+networks:
+  proxy_stable:
+    external: true
+  default:
+    external: true
+    name: proxy_stable
+
+volumes:
+  family_db_data:
+
+secrets:
+  family_admin_key_v2:
+    external: true
+  family_kiosk_key_v2:
+    external: true
+  r2_access_key_id:
+    external: true
+  r2_secret_access_key:
+    external: true
+  livekit_api_key:
+    external: true
+  livekit_api_secret:
+    external: true
+  fcm_service_account:
+    external: true
+  vapid_public_key:
+    external: true
+  vapid_private_key:
+    external: true
+  brevo_smtp_key:
+    external: true
